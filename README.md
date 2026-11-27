@@ -1,6 +1,6 @@
 # Hana One
 
-**[Live Demo → hana-one-omega.vercel.app](https://hana-one-omega.vercel.app/)**
+**[Live Demo → hana-one-blossom.vercel.app](https://hana-one-blossom.vercel.app/)**
 
 A product concept website for **Hana One** — a ceramic wireless speaker with a sakura-patterned grille, built to push smooth, tactile web motion without cluttering the page.
 
