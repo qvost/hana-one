@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 700" fill="none" role="img" aria-label="Hana One ceramic speaker with a sculpted five-petal grille">
+<defs>
+  <linearGradient id="hana-edge" x1="190" y1="80" x2="530" y2="580" gradientUnits="userSpaceOnUse"><stop stop-color="var(--ceramic-light, #f9e1e3)"/><stop offset=".52" stop-color="var(--ceramic-body, #ddb1bc)"/><stop offset="1" stop-color="var(--ceramic-shade, #ac788b)"/></linearGradient>
+  <linearGradient id="hana-face" x1="190" y1="100" x2="500" y2="550" gradientUnits="userSpaceOnUse"><stop stop-color="var(--ceramic-light, #f9e1e3)"/><stop offset=".56" stop-color="var(--ceramic-body, #ddb1bc)"/><stop offset="1" stop-color="var(--ceramic-shade, #ac788b)"/></linearGradient>
+  <radialGradient id="hana-light" cx="0" cy="0" r="1" gradientTransform="translate(247 183) rotate(54) scale(340 290)" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity=".32"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hana-metal" x1="324" y1="73" x2="365" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#6c5153"/><stop offset=".26" stop-color="#e8d0bc"/><stop offset=".45" stop-color="#b08b73"/><stop offset=".72" stop-color="#f5e2cb"/><stop offset="1" stop-color="#79565a"/></linearGradient>
+  <radialGradient id="hana-mesh" cx="0" cy="0" r="1" gradientTransform="translate(300 225) rotate(60) scale(235 205)" gradientUnits="userSpaceOnUse"><stop stop-color="var(--ceramic-shade, #ac788b)"/><stop offset="1" stop-color="var(--ceramic-grille, #7b4b5d)"/></radialGradient>
+  <pattern id="hana-holes" width="5.2" height="4.5" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.2" r=".83" fill="#211a22" opacity=".65"/><circle cx="3.9" cy="3.45" r=".83" fill="#211a22" opacity=".65"/></pattern>
+  <filter id="hana-shadow" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="13"/></filter>
+  <filter id="hana-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  <path id="hana-petal" d="M329 313C304 296 278 270 280 235C282 204 301 176 323 170L330 183L339 170C363 178 379 207 378 236C377 270 352 298 335 313C333 316 331 316 329 313Z"/>
+</defs>
+<ellipse cx="354" cy="607" rx="154" ry="13" fill="#3e2634" opacity=".14" filter="url(#hana-shadow)"/>
+<g class="speaker-object" transform="rotate(-12 340 340)">
+  <path d="M215 551v24c0 13 32 13 32 0v-22" fill="#785c61"/><path d="M436 548v25c0 13 31 13 31 0v-24" fill="#785c61"/>
+  <rect x="319" y="76" width="48" height="30" rx="12" fill="url(#hana-metal)"/><ellipse cx="343" cy="78" rx="24" ry="7" fill="#e8d6c5"/><path d="M343 74v6" stroke="#8b6f64" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="174" y="103" width="356" height="464" rx="147" fill="url(#hana-edge)" stroke="var(--ceramic-shade, #ac788b)" stroke-width=".6"/>
+  <rect x="151" y="91" width="356" height="464" rx="146" fill="url(#hana-face)" stroke="var(--ceramic-light, #f9e1e3)" stroke-width="1.3"/>
+  <rect x="155" y="95" width="347" height="455" rx="142" fill="url(#hana-light)"/>
+  <rect x="156" y="96" width="345" height="453" rx="142" fill="transparent" filter="url(#hana-grain)"/>
+  <path d="M181 219c11-66 58-109 117-113" stroke="white" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round"/>
+  <g class="speaker-grille">
+    <g class="grille-petal" transform="rotate(0 330 325)"><use href="#hana-petal" fill="url(#hana-mesh)"/><use href="#hana-petal" fill="url(#hana-holes)"/><use href="#hana-petal" stroke="var(--ceramic-light, #f9e1e3)" stroke-opacity=".6" stroke-width="1.3"/></g>
+    <g class="grille-petal" transform="rotate(72 330 325)"><use href="#hana-petal" fill="url(#hana-mesh)"/><use href="#hana-petal" fill="url(#hana-holes)"/><use href="#hana-petal" stroke="var(--ceramic-light, #f9e1e3)" stroke-opacity=".6" stroke-width="1.3"/></g>
+    <g class="grille-petal" transform="rotate(144 330 325)"><use href="#hana-petal" fill="url(#hana-mesh)"/><use href="#hana-petal" fill="url(#hana-holes)"/><use href="#hana-petal" stroke="var(--ceramic-light, #f9e1e3)" stroke-opacity=".6" stroke-width="1.3"/></g>
+    <g class="grille-petal" transform="rotate(216 330 325)"><use href="#hana-petal" fill="url(#hana-mesh)"/><use href="#hana-petal" fill="url(#hana-holes)"/><use href="#hana-petal" stroke="var(--ceramic-light, #f9e1e3)" stroke-opacity=".6" stroke-width="1.3"/></g>
+    <g class="grille-petal" transform="rotate(288 330 325)"><use href="#hana-petal" fill="url(#hana-mesh)"/><use href="#hana-petal" fill="url(#hana-holes)"/><use href="#hana-petal" stroke="var(--ceramic-light, #f9e1e3)" stroke-opacity=".6" stroke-width="1.3"/></g>
+    <circle cx="330" cy="325" r="6" fill="var(--ceramic-grille, #7b4b5d)"/><circle cx="328.5" cy="323" r="1" fill="var(--ceramic-light, #f9e1e3)" opacity=".5"/>
+  </g>
+  <circle cx="330" cy="466" r="2.6" fill="var(--ceramic-led, #e6b875)"/><circle cx="330" cy="466" r="5" fill="var(--ceramic-led, #e6b875)" opacity=".15"/>
+  <text x="330" y="503" text-anchor="middle" fill="var(--ceramic-grille, #7b4b5d)" opacity=".7" font-family="Arial, sans-serif" font-size="14" letter-spacing="2">hana</text>
+  <path d="M515 261v31" stroke="var(--ceramic-grille, #7b4b5d)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</g>
+</svg>

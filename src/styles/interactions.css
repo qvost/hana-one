@@ -1,0 +1,141 @@
+.primary-button::part(button),
+.text-button::part(button),
+.bag-button::part(button),
+.play-button::part(button) {
+  translate: var(--hover-x, 0px) var(--hover-y, 0px);
+  scale: var(--hover-scale, 1);
+  transition:
+    background-color 160ms,
+    color 160ms,
+    border-color 160ms;
+}
+.site-header nav a,
+.quiet-link,
+.footer-bottom a {
+  position: relative;
+}
+.site-header nav a::after,
+.quiet-link::after,
+.footer-bottom a::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.site-header nav a:is(:hover, :focus-visible)::after,
+.quiet-link:is(:hover, :focus-visible)::after,
+.footer-bottom a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.quiet-link span {
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.quiet-link:is(:hover, :focus-visible) span {
+  transform: translate(3px, 3px);
+}
+.brand svg,
+.footer-wordmark > span {
+  transform-origin: center;
+}
+.material-art {
+  perspective: 1200px;
+  isolation: isolate;
+}
+.material-hit {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 3;
+  --sk-pri: var(--accent);
+}
+.material-hit::part(button) {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  cursor: zoom-in;
+}
+.material-hit[aria-pressed="true"]::part(button) {
+  cursor: zoom-out;
+}
+.material-hit::part(button):focus-visible {
+  outline-offset: -6px;
+}
+.material-cue {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  border-radius: 30px;
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  color: var(--ink);
+  font:
+    500 10px "DM Sans",
+    sans-serif;
+  pointer-events: none;
+}
+.material-cue svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  fill: none;
+}
+.material-hit[aria-pressed="true"] .magnify-plus {
+  opacity: 0;
+}
+.material-caption {
+  pointer-events: none;
+  z-index: 2;
+}
+.material-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 230px at var(--light-x, 50%) var(--light-y, 40%),
+    #ffffff30,
+    transparent
+  );
+  opacity: var(--material-hover, 0);
+}
+.window-light {
+  transform: translate3d(var(--light-shift, 0px), 0, 0) scale(1.12);
+}
+.detail-product {
+  transform-origin: 50% 50%;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bag-button::part(button):hover {
+    border-color: var(--accent);
+    background: var(--soft);
+  }
+  .text-button::part(button):hover {
+    color: var(--accent);
+  }
+  .finish-tabs::part(tab):hover {
+    color: var(--accent);
+  }
+  .track-tabs::part(tab):hover {
+    color: var(--sk-ink);
+  }
+}
+body[data-reduced="true"] .material-art::after {
+  display: none;
+}
