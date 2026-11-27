@@ -1,5 +1,7 @@
 # Hana One
 
+**[Live Demo → hana-one-omega.vercel.app](https://hana-one-omega.vercel.app/)**
+
 A product concept website for **Hana One** — a ceramic wireless speaker with a sakura-patterned grille, built to push smooth, tactile web motion without cluttering the page.
 
 Every button, tab, slider, checkbox, progress bar, and toast is powered by [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx), wired into a shared animation clock alongside custom spring physics, an interactive SVG speaker, and Web Audio synthesis.
