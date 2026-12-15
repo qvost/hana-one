@@ -1,0 +1,227 @@
+#studio {
+  isolation: isolate;
+  position: relative;
+  background: linear-gradient(145deg, var(--soft), var(--bg));
+  --sk-card: #fffaf5;
+  --sk-ink: #4d2135;
+  --sk-dim: #73465e;
+  --sk-pri: #b4325d;
+  --sk-pri-ink: #451128;
+  --sk-soft: #ffdae3;
+  --sk-acc: #f06086;
+  --sk-track: #f1b5bd;
+  --sk-on-pri: white;
+  --sk-r: 28px;
+}
+#studio::before {
+  content: "";
+  position: absolute;
+  right: -9vw;
+  top: -6vw;
+  width: 39vw;
+  height: 29vw;
+  background: url(../art/canopy.webp) no-repeat center/contain;
+  opacity: 0.77;
+  pointer-events: none;
+  z-index: -1;
+}
+.studio-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  width: min(84%, 1350px);
+  padding-block: clamp(75px, 8vw, 140px);
+  align-items: center;
+  gap: 4%;
+}
+.studio-intro h2 {
+  font:
+    400 clamp(65px, 7.1vw, 119px)/1 Instrument,
+    serif;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
+}
+.studio-intro em {
+  font-weight: 400;
+  color: var(--accent);
+}
+.studio-intro p {
+  font-size: clamp(16px, 1.2vw, 20px);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 22em;
+  text-wrap: pretty;
+}
+.studio-controls {
+  margin-top: 36px;
+  width: min(100%, 456px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  align-items: start;
+}
+#tool-category {
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+  z-index: 2;
+}
+#tool-category::part(bar) {
+  background: var(--sk-card);
+}
+#tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 13px;
+}
+#tool-list button {
+  padding: 10px 13px;
+  color: var(--muted);
+  font: 500 14px "DM Sans";
+  background: transparent;
+  border: none;
+  border-radius: 22px;
+  cursor: pointer;
+}
+#tool-list button:is(:hover, [aria-pressed="true"]) {
+  background: var(--accent);
+  color: var(--bg);
+}
+#tool-stage {
+  height: 285px;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: 100%;
+  padding-block: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#tool-stage:has(sakuga-pull-refresh) {
+  height: 380px;
+}
+#tool-stage:has(sakuga-select, sakuga-popover) {
+  align-items: start;
+  padding-top: 24px;
+}
+#tool-status {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  min-height: 42px;
+  text-wrap: balance;
+  max-width: 325px;
+}
+.flower-frame {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-width: 0;
+}
+#blossom {
+  display: block;
+  aspect-ratio: 1;
+  width: 100%;
+  background: radial-gradient(
+    circle at 52% 54%,
+    hsl(var(--hue) 84% 68% / 0.39),
+    transparent 67%
+  );
+  padding: 0;
+  cursor: grab;
+  border: 0;
+  touch-action: pan-y;
+  border-radius: 50%;
+}
+#blossom canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#flower-name {
+  position: absolute;
+  inset: 84% 7% auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  pointer-events: none;
+  font:
+    italic 400 clamp(28px, 3.2vw, 55px)/1.05 Instrument,
+    serif;
+  text-shadow: 0 2px 16px var(--bg);
+}
+#studio :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 1050px) {
+  .studio-inner {
+    width: 90%;
+  }
+  #tool-list button {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .studio-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "flower" "tools";
+    gap: 0;
+    padding-block: 58px 34px;
+    text-align: center;
+    justify-items: center;
+  }
+  .flower-artist {
+    display: contents;
+  }
+  .studio-intro {
+    grid-area: intro;
+  }
+  .flower-frame {
+    grid-area: flower;
+    width: min(100%, 370px, 36svh);
+  }
+  .studio-controls {
+    grid-area: tools;
+    margin-top: 12px;
+  }
+  .studio-intro h2 {
+    font-size: clamp(50px, 13.3vw, 72px);
+  }
+  .studio-intro p {
+    font-size: 14px;
+    margin-inline: auto;
+  }
+  #tool-list button {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+  #tool-stage {
+    height: 260px;
+    padding-block: 14px;
+  }
+  #tool-stage:has(
+    sakuga-select,
+    sakuga-popover,
+    sakuga-command,
+    sakuga-agent-status
+  ) {
+    height: 285px;
+  }
+  #studio::before {
+    width: 52vw;
+    right: -23vw;
+    top: 40vw;
+    height: 55vw;
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 600px) {
+  #studio::before {
+    background-image: url(../art/canopy-small.webp);
+  }
+}

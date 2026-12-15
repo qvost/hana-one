@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fff5ed" />
     <meta
       name="description"
-      content="Play Hana One, a ceramic speaker concept with five musical petals. Write a melody and take the speaker apart."
+      content="Play Hana One, a ceramic speaker concept with five musical petals. Write a melody, take the speaker apart and grow a cherry blossom."
     />
     <title>Hana One | Sound in full bloom.</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -76,7 +76,8 @@
         ><span>hana</span></a
       >
       <nav aria-label="Main navigation">
-        <a href="#listening">Listening room</a><a href="#design">Design</a>
+        <a href="#listening">Listening room</a><a href="#design">Design</a
+        ><a href="#studio">Flower studio</a>
       </nav>
       <sakuga-button
         id="open-bag"
@@ -273,6 +274,35 @@
         <div class="design-copy">
           <h2 id="design-title">Inside<br /><em>Hana One.</em></h2>
           <p id="design-hint">Tap the speaker to zoom in. Drag to tilt it.</p>
+        </div>
+      </section>
+      <section id="studio" aria-labelledby="studio-title">
+        <div class="studio-inner wrap">
+          <div class="flower-artist">
+            <div class="studio-intro">
+              <h2 id="studio-title">Flower <em>studio.</em></h2>
+              <p>
+                Drag the flower to turn it. Tap to open or close the petals.
+              </p>
+            </div>
+            <div class="studio-controls">
+              <sakuga-segmented
+                id="tool-category"
+                options="Shape,Motion,Color,Play"
+              ></sakuga-segmented>
+              <div id="tool-list" aria-label="Flower tools" role="group"></div>
+              <div id="tool-stage"></div>
+              <p id="tool-status" role="status"></p>
+            </div>
+          </div>
+          <div class="flower-frame">
+            <button
+              type="button"
+              id="blossom"
+              aria-label="Open or close flower. Use the arrow keys to rotate."
+            ></button>
+            <span id="flower-name"></span>
+          </div>
         </div>
       </section>
       <section

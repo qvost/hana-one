@@ -810,7 +810,7 @@ body[data-reduced="true"] .flower-note svg {
   .site-header nav a {
     padding-block: 14px;
   }
-  .site-header nav a:not([href="#listening"]) {
+  .site-header nav a:not([href="#studio"]) {
     display: none;
   }
   .site-header .bag-button::part(button) {

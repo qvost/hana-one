@@ -10,3 +10,7 @@ Button, slider, tabs, checkbox, toast and progress come from revision `c3dabb173
 - The shared runtime exposes `scene(draw, paints)`, `requestRender()` and `setReducedMotion(value)`. A scene can update without clearing the effects canvas. Hidden pages pause the clock. Reduced motion settles springs immediately and skips decorative effects.
 - Sliders cache dimensions and account for thumb width. Buttons, tabs and sliders skip settled style updates. The compact playback progress bar keeps its accessible value and skips the cloud animation. Toasts can dismiss while the animation clock is stopped.
 - Lettering, screentone and slider effects follow Hana's finish palette. The hold button supports pointer cancellation and keyboard activation. The stepper controls tempo.
+
+## Flower studio
+
+The segmented selector and 21 tools in `src/vendor/sakuga-studio.js` come from the same v2 gallery revision. They use Hana labels, local events, keyboard handling and reduced motion. The matching animation primitives and additional lettering load from `src/vendor/studio-effects.js`. The original embedded toggle sprite is served separately as `src/art/toggle.webp`.

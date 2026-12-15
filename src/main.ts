@@ -1,5 +1,6 @@
 import "./styles/main.css";
 import "./styles/bloom.css";
+import "./styles/studio.css";
 import { control, element, pressed, styleControls } from "./sakuga";
 import {
   createState,
@@ -424,6 +425,18 @@ async function start() {
     },
     options,
   );
+  const studio = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      studio.disconnect();
+      void import("./studio").then(({ createStudio }) => {
+        if (!abort.signal.aborted) createStudio(fx, abort.signal);
+      });
+    },
+    { rootMargin: "400px" },
+  );
+  studio.observe(element("studio"));
+  abort.signal.addEventListener("abort", () => studio.disconnect());
   syncBag();
   syncPlayback();
   updatePlayButton();

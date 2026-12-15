@@ -15,3 +15,9 @@ Instrument Serif sets the large titles. Manrope sets the wordmark and DM Sans se
 `src/melody.ts` maps eight vertical range inputs to pitches in the active track. `src/audio.ts` schedules the instruments with Web Audio. The speaker and listening room share playback state.
 
 `src/garden.ts` draws petals on the shared Sakuga effects canvas. A spring cursor responds to controls, then steps aside for touch, keyboard focus, dialogs and reduced motion. The scroll blur near the footer is a TypeScript adaptation inspired by the [Scroll Blur Footer](https://ui.aryank.space/components/scroll-blur-footer) preview. It clears at rest and on keyboard focus. Reduced motion suppresses decorative effects and settles springs immediately.
+
+## Flower studio
+
+The studio loads within 400 pixels of the viewport. Each of its four tool groups remembers the last selected control. Switching tools removes the previous control and its effects layer. The flower keeps its state in memory.
+
+The flower uses a curved petal mesh with a split tip. Three groups of petals, the filaments and the anthers each draw in one instanced call. Only changes to the shape require new petal transforms. Offscreen rendering stops. Without WebGL 2, the flower uses a canvas illustration with the same controls.
