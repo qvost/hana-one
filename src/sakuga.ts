@@ -19,7 +19,10 @@ export type SakugaFX = {
     sfx: string[];
   };
   Spring: new (x?: number, stiffness?: number, damping?: number) => Spring;
-  scene(draw: (progress: number, time: number, dt: number) => void): () => void;
+  scene(
+    draw: (progress: number, time: number, dt: number) => void,
+    paints?: () => boolean,
+  ): () => void;
   requestRender(): void;
   setReducedMotion(value: boolean): void;
   later(ms: number, callback: () => void): void;
@@ -74,7 +77,7 @@ export function styleControls(scope: ParentNode = document) {
       style.dataset.hanaStyle = "";
       style.textContent = `button:focus-visible{outline:2px solid var(--sk-pri);outline-offset:5px}:host-context(body[data-reduced=true]) *{transition:none!important;animation:none!important}:host-context(html[data-cursor=true]) *{cursor:none!important}button{font-family:'DM Sans',sans-serif}button[aria-selected=true]{translate:none!important;font-weight:500!important;color:var(--sk-ink)}`;
       if (node.id === "finish-tabs")
-        style.textContent += `button:before{content:'';width:11px;height:11px;border-radius:50%;background:#d8a6b6;box-shadow:inset 0 0 0 1px #35252e12}button:nth-of-type(2):before{background:#e9e4da}button:nth-of-type(3):before{background:#54414f}`;
+        style.textContent += `button:before{content:'';width:13px;height:13px;border-radius:50%;background:#e67b8b;}button:nth-of-type(2):before{background:#e9e4da}button:nth-of-type(3):before{background:#54414f}`;
       if (node.tagName === "SAKUGA-SLIDER")
         style.textContent += `.sld{height:28px}.trk{top:13px;height:2px;border:0;border-radius:2px;background:var(--sk-track)}.trk i{background:var(--sk-pri)}.val{display:none}.th{width:11px;height:11px;top:8.5px;border:0;background:var(--sk-pri);box-shadow:none}input{inset:0;height:100%}`;
       if (node.tagName === "SAKUGA-CHECKBOX")

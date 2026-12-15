@@ -45,9 +45,8 @@
   transform-origin: center;
 }
 .cursor-ring {
-  border: 1.25px solid currentColor;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--cursor-ink) 5%, transparent);
+  background: color-mix(in srgb, var(--cursor-ink) 12%, transparent);
 }
 .cursor-blossom {
   stroke: currentColor;

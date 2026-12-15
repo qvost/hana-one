@@ -1,34 +1,17 @@
 # Hana One
 
-Hana is a fictional audio studio in Chiba. Its first product is a compact ceramic wireless speaker with a five-petal acoustic grille. The page introduces the object, lets visitors choose a finish and play an original sound sketch, and saves a local shopping bag.
+Hana One is a fictional speaker from Chiba. Visitors can play its five-petal grille before they reach the product details. The price and local demo bag sit at the end of the page.
 
-Base palette: petal #f7f1f2, porcelain #fffcfc, plum #35252e, rose #a84f68, dust #78676e, blossom #e8cbd3. Chalk makes the page cooler and lighter. Dusk changes the same system to plum and pink. CSS custom properties also theme every Sakuga component and all artwork.
+Instrument Serif sets the large titles. Manrope sets the wordmark and DM Sans sets the instructions and controls. Sakura pairs a cream background with pink ceramic and plum type. Chalk and Dusk change the page, speaker materials and effects palette together. The two painted branches use smaller WebP files on narrow screens.
 
-Manrope carries the wordmark and headings. DM Sans carries the reading and controls. Large type is left aligned, with normal sentence case and short lines. The product's perforated flower silhouette is the main visual gesture.
+## Playable speaker
 
-```text
-brand          design / listening / details              bag
+`src/sculpture.ts` builds the speaker geometry and batches repeated parts. `src/viewer.ts` projects three points on the speaker face into an SVG transform. The five interactive SVG petals follow the moving mesh and retain their keyboard focus indicators. Turning the speaker away hides those targets. A number key brings the front back.
 
-Sound, in              large ceramic product
-full bloom.            with a petal grille
-copy + add to bag       three finish choices
+`src/product.ts` requests a viewer only when its section is visible and WebGL 2 is available. The viewer skips unchanged frames. The second view separates four parts along the speaker axis. The SVG fallback supports notes, tilt and a closer view.
 
-short statement              material explanation
+## Music and motion
 
-large material closeup        quiet product story
+`src/melody.ts` maps eight vertical range inputs to pitches in the active track. `src/audio.ts` schedules the instruments with Web Audio. The speaker and listening room share playback state.
 
-listening room                play / tracks / volume
-
-physical specifications       final purchase action
-
-brand / Chiba                 sound / reduced motion
-qvost                         GitHub / Portfolio
-```
-
-The initial plan put the speaker in several identical cards. That repeated a generic product template, so the final composition uses one large hero object, one cropped material view, and a full-width listening section. There are no weather readings, simulation controls, decorative counters, repeated label strips, or automatic section reveals.
-
-Motion follows actions. Product tilt and grille petals use separate Sakuga springs. Changing finishes sends a short slash and a small petal gust through the shared effects canvas. Adding to the bag gets the primary Sakuga impact. Audio playback drives a restrained graphic and real elapsed progress. Ambient petals are sparse and scoped to the hero and listening section. Reduced motion settles poses immediately and removes decorative motion. Native scrolling remains intact.
-
-Hover keeps hit regions stationary while inner button visuals follow by a few pixels. Brand flowers turn one petal on a spring. The ceramic image pans and catches light under the pointer, with a separate persistent inspection zoom on click or keyboard activation. The cursor uses the same spring clock: a small ring stretches with velocity, opens into a five-petal outline over artwork, and changes its cue for turn, inspection, playback, and volume. Its short, bounded petal trail stays within the product views. Motion returns from its current value on leave or interruption.
-
-The footer pairs a compact Hana signature with a larger qvost credit and verified GitHub and portfolio links. It uses the current finish's existing palette. Scroll blur is a vanilla TypeScript adaptation inspired by the live [Scroll Blur Footer](https://ui.aryank.space/components/scroll-blur-footer) preview (`reg_scroll-blur-footer`): six progressively masked backdrop layers activate near the footer during scroll and clear at rest. The original registry source was gated and was not imported. Sakuga owns the spring and frame loop; no React or Motion dependency was added. The overlay never captures input, disappears on keyboard focus, and is disabled under reduced motion.
+`src/garden.ts` draws petals on the shared Sakuga effects canvas. A spring cursor responds to controls, then steps aside for touch, keyboard focus, dialogs and reduced motion. The scroll blur near the footer is a TypeScript adaptation inspired by the [Scroll Blur Footer](https://ui.aryank.space/components/scroll-blur-footer) preview. It clears at rest and on keyboard focus. Reduced motion suppresses decorative effects and settles springs immediately.

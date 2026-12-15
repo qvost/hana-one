@@ -6,20 +6,27 @@ type CursorTarget =
   | { kind: "idle" }
   | {
       kind: "action" | "choice" | "product" | "material" | "play" | "volume";
-      node: HTMLElement;
+      node: Element;
     };
 const petal = new Path2D("M0-4C4-6 6-1 0 5C-5 1-5-5 0-4Z");
 
 function targetFrom(path: EventTarget[]): CursorTarget {
   for (const node of path) {
+    if (node instanceof SVGGElement && node.matches(".grille-petal"))
+      return { kind: "choice", node };
     if (!(node instanceof HTMLElement)) continue;
     if (node.hasAttribute("disabled")) return { kind: "idle" };
     if (node.id === "turn-product") return { kind: "product", node };
     if (node.id === "inspect-material") return { kind: "material", node };
-    if (node.id === "play") return { kind: "play", node };
+    if (node.id === "play" || node.id === "hear-hero")
+      return { kind: "play", node };
     if (node.id === "volume") return { kind: "volume", node };
     if (node.tagName === "SAKUGA-TABS") return { kind: "choice", node };
-    if (node.matches("sakuga-button,sakuga-checkbox,a"))
+    if (
+      node.matches(
+        "sakuga-button,sakuga-checkbox,sakuga-stepper,sakuga-hold-button,a",
+      )
+    )
       return { kind: "action", node };
   }
   return { kind: "idle" };
@@ -172,13 +179,13 @@ export function createCursor(state: AppState, fx: SakugaFX) {
     switch (target.kind) {
       case "product":
         diameter = 64;
-        word = "Turn";
+        word = "Drag";
         symbol = "↻";
         break;
       case "material": {
         const open = target.node.getAttribute("aria-pressed") === "true";
         diameter = 68;
-        word = open ? "Step back" : "Look closer";
+        word = open ? "Rebuild" : "Open";
         symbol = open ? "−" : "+";
         break;
       }
@@ -204,7 +211,7 @@ export function createCursor(state: AppState, fx: SakugaFX) {
           ? "+"
           : target.node.matches("sakuga-checkbox")
             ? "✓"
-            : "↗";
+            : "✿";
         break;
       case "idle":
         break;
@@ -280,6 +287,11 @@ export function createCursor(state: AppState, fx: SakugaFX) {
   };
   return {
     frame,
+    paints: () =>
+      visible &&
+      (target.kind === "product" ||
+        target.kind === "material" ||
+        trail.some((p) => p.age < p.life)),
     hide,
     dispose() {
       hide();

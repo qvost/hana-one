@@ -7,7 +7,7 @@ export function createHovers(state: AppState, fx: SakugaFX) {
     options = { signal: abort.signal };
   const controls = [
     ...document.querySelectorAll<HTMLElement>(
-      ".primary-button,.text-button,.bag-button,.play-button",
+      ".primary-button,.bag-button,.play-button",
     ),
   ].map((node) => ({
     node,

@@ -4,15 +4,15 @@ import type { SakugaFX } from "./sakuga";
 type RGB = [number, number, number];
 const palettes = {
   sakura: {
-    bg: "#f7f1f2",
+    bg: "#fff5ed",
     card: "#fffcfc",
-    ink: "#35252e",
-    muted: "#78676e",
+    ink: "#3e202e",
+    muted: "#70505b",
     line: "#e5d8dc",
-    accent: "#a84f68",
-    pink: "#d28b9e",
-    soft: "#efdee3",
-    stage: "#edd8df",
+    accent: "#b73754",
+    pink: "#e8718a",
+    soft: "#f9e1de",
+    stage: "#f6b3b7",
   },
   chalk: {
     bg: "#f5f5f3",

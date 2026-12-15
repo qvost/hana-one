@@ -1,11 +1,12 @@
 import type { AppState } from "./state";
 import { tracks } from "./state";
 const frequency = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
-export function createAudio(state: AppState) {
+export function createAudio(state: AppState, melodyNotes: () => number[]) {
   let context: AudioContext | undefined,
     master: GainNode | undefined,
     demo: GainNode | undefined;
-  let nextNote = 0,
+  let tempo = tracks[state.track].tempo,
+    nextNote = 0,
     step = 0,
     started = 0,
     offset = 0;
@@ -63,8 +64,13 @@ export function createAudio(state: AppState) {
     if (!context) return;
     state.playing = true;
     started = context.currentTime - offset;
-    nextNote = context.currentTime + 0.06;
-    step = Math.floor(offset / (60 / tracks[state.track].tempo / 2));
+    scheduleFrom(offset);
+  }
+  function scheduleFrom(position: number) {
+    if (!context) return;
+    const interval = 30 / tempo;
+    step = Math.ceil(position / interval);
+    nextNote = context.currentTime + (step * interval - position);
   }
   function pause() {
     if (context && state.playing)
@@ -78,12 +84,40 @@ export function createAudio(state: AppState) {
     step = 0;
   }
   function duration() {
-    return (32 * 60) / tracks[state.track].tempo / 2;
+    return (32 * 60) / tempo / 2;
   }
   function position() {
     return state.playing && context
       ? (context.currentTime - started) % duration()
       : offset;
+  }
+  function setTempo(value: number) {
+    const phase = position() / duration();
+    const remaining = context ? (nextNote - context.currentTime) * tempo : 0;
+    tempo = value;
+    offset = phase * duration();
+    if (state.playing && context) {
+      started = context.currentTime - offset;
+      nextNote = context.currentTime + remaining / tempo;
+    }
+  }
+  function chime(indices: number[]) {
+    const scale =
+      state.track === "afterhours"
+        ? [74, 77, 79, 81, 84]
+        : [72, 74, 76, 79, 81];
+    return audition(indices.map((i) => scale[i]));
+  }
+  async function audition(pitches: number[]) {
+    await enable();
+    if (!context || document.hidden) return;
+    const now = context.currentTime;
+    pitches.forEach((midi, i) => {
+      const at = now + i * 0.07;
+      note(midi, at, 2.3, 0.15);
+      note(midi + 12, at + 0.003, 0.95, 0.043);
+      note(midi + 31, at, 0.32, 0.018);
+    });
   }
   function volume() {
     if (context && demo)
@@ -92,14 +126,13 @@ export function createAudio(state: AppState) {
   function frame() {
     if (!context || !state.playing) return;
     const track = tracks[state.track],
-      interval = 60 / track.tempo / 2;
+      interval = 60 / tempo / 2;
     if (nextNote < context.currentTime - 0.1) {
-      nextNote = context.currentTime + 0.02;
-      step = Math.floor(position() / interval);
+      scheduleFrom(position());
     }
     while (nextNote < context.currentTime + 0.16) {
       const i = step % 32,
-        melody = track.notes[i % track.notes.length];
+        melody = melodyNotes()[i % track.notes.length];
       note(melody, nextNote, interval * 2, 0.052, "sine");
       note(melody + 12, nextNote + 0.006, interval * 1.4, 0.009, "sine");
       if (i % 4 === 0) {
@@ -129,6 +162,9 @@ export function createAudio(state: AppState) {
   }
   return {
     enable,
+    chime,
+    audition,
+    setTempo,
     play,
     pause,
     reset,

@@ -2,10 +2,10 @@ export const editions = {
   sakura: {
     name: "Sakura",
     description: "A blush pink ceramic glaze",
-    light: "#f9e1e3",
-    body: "#ddb1bc",
-    shade: "#ac788b",
-    grille: "#7b4b5d",
+    light: "#ffe6dd",
+    body: "#f2a1ac",
+    shade: "#b34965",
+    grille: "#85223f",
     led: "#e6b875",
   },
   chalk: {

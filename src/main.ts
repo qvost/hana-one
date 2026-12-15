@@ -1,4 +1,5 @@
 import "./styles/main.css";
+import "./styles/bloom.css";
 import { control, element, pressed, styleControls } from "./sakuga";
 import {
   createState,
@@ -13,30 +14,43 @@ import type { Edition } from "./state";
 import { createTheme } from "./theme";
 import { createAudio } from "./audio";
 import { createProduct, productMarkup, finishStyle } from "./product";
-import { createAtmosphere } from "./scene";
+import { createGarden } from "./garden";
+import { createMelody } from "./melody";
 import { createCursor } from "./cursor";
 import { createHovers } from "./hover";
 import { createFooter } from "./footer";
 
 async function start() {
   await Promise.all(
-    ["button", "tabs", "slider", "checkbox", "progress", "toast"].map((name) =>
-      customElements.whenDefined(`sakuga-${name}`),
-    ),
+    [
+      "button",
+      "tabs",
+      "slider",
+      "checkbox",
+      "progress",
+      "toast",
+      "hold-button",
+      "stepper",
+    ].map((name) => customElements.whenDefined(`sakuga-${name}`)),
   );
   const state = createState(),
     fx = window.SakugaFX;
   state.bag = readBag();
   styleControls();
-  const theme = createTheme(state, fx),
-    audio = createAudio(state),
-    product = createProduct(state, fx),
-    atmosphere = createAtmosphere(state, fx),
+  const abort = new AbortController(),
+    options = { signal: abort.signal };
+  const theme = createTheme(state, fx);
+  const melody = createMelody(state, previewNote, abort.signal);
+  const audio = createAudio(state, melody.current),
+    atmosphere = createGarden(state, fx, abort.signal),
+    product = createProduct(state, fx, (key, node) => {
+      void audio.chime([key]).catch(soundError);
+      const point = fx.at(node);
+      atmosphere.scatter(point.x, point.y, 12);
+    }),
     cursor = createCursor(state, fx),
     hovers = createHovers(state, fx),
     footer = createFooter(state, fx);
-  const abort = new AbortController(),
-    options = { signal: abort.signal };
   const toast = control("notification"),
     finishTabs = control("finish-tabs"),
     trackTabs = control("track-tabs"),
@@ -60,8 +74,40 @@ async function start() {
   function notify(message: string) {
     toast.show(message);
   }
+  function previewNote(midi: number) {
+    void audio.audition([midi]).catch(soundError);
+  }
+  function soundError() {
+    notify("Audio could not start. Tap a petal to try again.");
+  }
+  const bloom = element("bloom");
+  bloom.addEventListener(
+    "gather",
+    () => void audio.enable().catch(soundError),
+    options,
+  );
+  bloom.addEventListener(
+    "charge",
+    (e) => {
+      if (e instanceof CustomEvent) atmosphere.gather(Number(e.detail));
+    },
+    options,
+  );
+  bloom.addEventListener(
+    "confirm",
+    () => {
+      product.bloom();
+      atmosphere.gather(0);
+      const center = fx.at(element("hero-art"), 0.49, 0.48);
+      atmosphere.scatter(center.x, center.y, 145);
+      void audio.chime([0, 1, 2, 3, 4]).catch(soundError);
+      product.strum();
+    },
+    options,
+  );
   function setMotion(value: boolean) {
     state.reduced = value;
+    if (value) melody.beat(-1);
     document.body.dataset.reduced = String(value);
     control("reduced").checked = value;
     cursor.hide();
@@ -143,6 +189,10 @@ async function start() {
     const track = tracks[state.track];
     const active = state.playing || playPending;
     pressed(playButton, active);
+    pressed(element("hear-hero"), active);
+    element("hero-play-label").textContent = active
+      ? "Pause music"
+      : "Play music";
     playButton.setAttribute(
       "aria-label",
       `${active ? "Pause" : "Play"} ${track.name}`,
@@ -153,7 +203,7 @@ async function start() {
         "aria-label",
         playButton.getAttribute("aria-label") ?? "Play",
       );
-    element("play-symbol").innerHTML = active
+    element("hero-symbol").innerHTML = element("play-symbol").innerHTML = active
       ? '<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>'
       : '<path d="m8 4 12 8-12 8V4Z"/>';
   }
@@ -171,6 +221,7 @@ async function start() {
     playGeneration++;
     playPending = false;
     audio.pause();
+    melody.beat(-1);
     clearInterval(audioTimer);
     audioTimer = undefined;
     updatePlayButton();
@@ -201,11 +252,21 @@ async function start() {
       notify("The listening sketch could not start. Please try again.");
     }
   }
-  playButton.addEventListener(
-    "click",
+  function toggleMusic() {
+    if (state.playing || playPending) pause();
+    else void play();
+  }
+  playButton.addEventListener("click", toggleMusic, options);
+  element("hear-hero").addEventListener("click", toggleMusic, options);
+  const tempo = document.querySelector<HTMLElement & { value: number }>(
+    "#tempo",
+  )!;
+  tempo.addEventListener(
+    "change",
     () => {
-      if (state.playing || playPending) pause();
-      else void play();
+      audio.setTempo(tempo.value);
+      lastPlayback = -1;
+      syncPlayback();
     },
     options,
   );
@@ -218,6 +279,9 @@ async function start() {
       pause();
       audio.reset();
       state.track = track;
+      melody.paint();
+      tempo.value = tracks[track].tempo;
+      audio.setTempo(tempo.value);
       element("track-title").textContent = tracks[track].name;
       element("track-caption").textContent = tracks[track].caption;
       lastPlayback = -1;
@@ -237,35 +301,24 @@ async function start() {
     },
     options,
   );
-  element("hear-hero").addEventListener(
-    "click",
-    () => {
-      element("listening").scrollIntoView({
-        behavior: state.reduced ? "instant" : "smooth",
-        block: "center",
-      });
-      if (!state.playing) void play();
-    },
-    options,
-  );
   function syncBag() {
     const count = state.bag.reduce((sum, item) => sum + item.quantity, 0);
     element("bag-count").textContent = String(count);
     element("open-bag").setAttribute(
       "aria-label",
-      `Open bag, ${count} ${count === 1 ? "item" : "items"}`,
+      `Open demo bag, ${count} ${count === 1 ? "item" : "items"}`,
     );
     element("open-bag")
       .shadowRoot?.querySelector("button")
       ?.setAttribute(
         "aria-label",
-        `Open bag, ${count} ${count === 1 ? "item" : "items"}`,
+        `Open demo bag, ${count} ${count === 1 ? "item" : "items"}`,
       );
     element("subtotal").textContent = money(count * price);
     element("bag-total").hidden = count === 0;
     element("bag-items").innerHTML =
       count === 0
-        ? '<div class="empty-bag"><span class="empty-flower" aria-hidden="true">✿</span><h3>A little room for Hana.</h3><p>Choose your favorite finish and add a speaker to your bag.</p></div>'
+        ? '<div class="empty-bag"><span class="empty-flower" aria-hidden="true">✿</span><h3>Your demo bag is empty.</h3><p>Choose a finish, then add Hana One at the bottom of the page.</p></div>'
         : state.bag
             .map(
               (item) =>
@@ -284,7 +337,7 @@ async function start() {
   function addToBag() {
     const existing = state.bag.find((item) => item.edition === state.edition);
     if (existing && existing.quantity >= 9) {
-      notify("Your bag already has 9 speakers in this finish.");
+      notify("Your demo bag already has 9 speakers in this finish.");
       return;
     }
     if (existing) existing.quantity++;
@@ -293,10 +346,11 @@ async function start() {
     syncBag();
     product.bloom();
     audio.sfx("bag");
-    notify(`Hana One in ${editions[state.edition].name} added to your bag.`);
+    notify(
+      `Hana One in ${editions[state.edition].name} added to your demo bag.`,
+    );
   }
-  for (const id of ["add-hero", "add-closing"])
-    element(id).addEventListener("click", addToBag, options);
+  element("add-closing").addEventListener("click", addToBag, options);
   element("open-bag").addEventListener(
     "click",
     () => {
@@ -373,15 +427,23 @@ async function start() {
   syncBag();
   syncPlayback();
   updatePlayButton();
-  const stop = fx.scene((_progress, _time, dt) => {
-    theme.update(dt);
-    product.frame(dt);
-    atmosphere.frame(dt);
-    hovers.frame(dt);
-    footer.frame(dt);
-    cursor.frame(dt);
-    if (state.playing) syncPlayback();
-  });
+  const stop = fx.scene(
+    (_progress, _time, dt) => {
+      theme.update(dt);
+      product.frame(dt);
+      if (state.playing && !state.reduced) {
+        const step = Math.floor((audio.position() / audio.duration()) * 32);
+        product.beat(step);
+        melody.beat(step);
+      }
+      atmosphere.frame(dt);
+      hovers.frame(dt);
+      footer.frame(dt);
+      cursor.frame(dt);
+      if (state.playing) syncPlayback();
+    },
+    () => atmosphere.paints() || cursor.paints(),
+  );
   document.body.dataset.ready = "true";
   addEventListener(
     "pagehide",
@@ -391,7 +453,6 @@ async function start() {
       stop();
       abort.abort();
       product.dispose();
-      atmosphere.dispose();
       cursor.dispose();
       hovers.dispose();
       footer.dispose();
